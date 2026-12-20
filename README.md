@@ -1,10 +1,12 @@
 # draw.io for SilverBullet 3
 
+[![Build and publish](https://github.com/Vlom4sTer/silverbullet-drawio/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/Vlom4sTer/silverbullet-drawio/actions/workflows/publish.yml)
+
 Open, edit and review diagrams in a SilverBullet space. The plug includes the draw.io editor, shape libraries, images, styles, English UI and math renderer. The default editor runs locally in the browser without a CDN or a separate draw.io server.
 
 ## Install on an intranet
 
-1. Copy `drawio.plug.js` from the [edge release](https://github.com/Vlom4sTer/silverbullet-drawio/releases/tag/edge) or [the checked-in build](drawio.plug.js) to `Library/Vlom4sTer/drawio.plug.js` inside the space. Replace any previous copy so only one plug registers the `.drawio` editor.
+1. [Download the latest tested drawio.plug.js](https://github.com/Vlom4sTer/silverbullet-drawio/releases/download/edge/drawio.plug.js) and copy it to `Library/Vlom4sTer/drawio.plug.js` inside the space. Replace any previous copy so only one plug registers the `.drawio` editor.
 2. Remove any existing `drawio.editorUrl` override to use the bundled editor. An explicit override still sends live diagrams to that editor.
 3. Reload SilverBullet after the file syncs, or run **Plugs: Reload**.
 
