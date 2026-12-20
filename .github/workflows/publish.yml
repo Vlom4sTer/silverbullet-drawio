@@ -1,38 +1,93 @@
-name: Publish
+name: Build and publish draw.io
+
 on:
   push:
-    branches: main
-    paths-ignore:
-      - 'README.md'
+    branches: ["**"]
+  pull_request:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drawio-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Clone repository
-        uses: actions/checkout@v4
-
-      - name: Install Deno
-        uses: denoland/setup-deno@v2
+      - uses: actions/checkout@v7
         with:
-          deno-version: v2.x
-
-      - name: Build step
-        run: "deno task build"
-
-      - name: Update release tag
-        uses: rickstaa/action-create-tag@v1
+          persist-credentials: false
+      - uses: actions/setup-node@v7
         with:
-          tag: "edge"
-          force_push_tag: true
-
-      - name: Release
-        uses: softprops/action-gh-release@v2
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - name: Bundle latest stable draw.io
+        run: npm run build:latest
+      - name: Verify packaged assets and run offline Chromium tests
+        run: npm run test:browser
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CHROMIUM_PATH: /usr/bin/google-chrome
+      - uses: actions/upload-artifact@v7
         with:
-          draft: false
-          tag_name: edge
-          body: Automated build from commit ${{ github.sha }}
-          files: |
+          name: silverbullet-drawio
+          if-no-files-found: error
+          path: |
             drawio.plug.js
+            PLUG.md
+            drawio.lock.json
+            assets/drawio-LICENSE.txt
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: silverbullet-drawio
+      - name: Publish the tested build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ $(git ls-remote origin refs/heads/main | cut -f1) != "$GITHUB_SHA" ]]; then
+            echo "A newer commit is already on main. Skipping this release."
+            exit 0
+          fi
+          version=$(jq -er '.version' drawio.lock.json)
+          if ! git diff --quiet -- drawio.lock.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add drawio.lock.json assets/drawio-LICENSE.txt drawio.plug.js
+            git commit -m "Bundle draw.io $version"
+            git push origin HEAD:refs/heads/main
+          fi
+
+          commit=$(git rev-parse HEAD)
+          title="SilverBullet 3 with draw.io $version"
+          notes="Tested offline build from $commit. Install drawio.plug.js under Library/."
+          if gh release view edge >/dev/null 2>&1; then
+            if [[ "$GITHUB_EVENT_NAME" == schedule && $(git ls-remote origin refs/tags/edge | cut -f1) == "$commit" ]]; then
+              echo "The published build is current."
+              exit 0
+            fi
+            gh release upload edge drawio.plug.js PLUG.md drawio.lock.json --clobber
+            gh release edit edge --title "$title" --notes "$notes"
+            git push origin "+$commit:refs/tags/edge"
+          else
+            gh release create edge drawio.plug.js PLUG.md drawio.lock.json \
+              --target "$commit" --title "$title" --notes "$notes"
+          fi
