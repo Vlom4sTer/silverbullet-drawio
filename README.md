@@ -50,7 +50,7 @@ The browser tests run the bundled editor with networking disabled. Set `CHROMIUM
 
 ## Automatic builds
 
-[GitHub Actions](https://github.com/Vlom4sTer/silverbullet-drawio/actions/workflows/publish.yml) builds on branch pushes, pull requests, manual runs and daily at 04:23 UTC. Each run checks the latest stable GitHub release of draw.io, runs the tests and uploads the tested files as a workflow artifact. Only successful builds on `main` can update the rolling `edge` release. When draw.io advances, the workflow also commits the version, checksum, license and rebuilt plug to `main`. Scheduled runs leave an up-to-date release alone.
+[GitHub Actions](https://github.com/Vlom4sTer/silverbullet-drawio/actions/workflows/publish.yml) builds on every push, on pull requests, manual runs and daily at 04:23 UTC. Each run checks the latest stable GitHub release of draw.io, runs the tests and uploads the tested files as a workflow artifact. Only successful builds on `main` can update the rolling `edge` release. When draw.io advances, the workflow also commits the version, checksum, license and rebuilt plug to `main`. Scheduled runs leave an up-to-date release alone.
 
 Run `npm run build:latest` to try the same upgrade locally. It downloads a new upstream version from GitHub, checks the archive's version and records its SHA-256 for subsequent pinned builds. Run `npm run test:browser` before distributing the result.
 
