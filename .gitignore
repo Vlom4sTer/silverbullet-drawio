@@ -1,0 +1,4 @@
+node_modules/
+.cache/
+assets/editor.html.gz
+drawio.plug.js.map

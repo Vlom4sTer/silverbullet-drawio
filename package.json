@@ -1,0 +1,22 @@
+{
+  "name": "silverbullet-drawio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.5"
+  },
+  "scripts": {
+    "build": "node --use-env-proxy --use-system-ca scripts/bundle-editor.mjs && plug-compile drawio.plug.yaml",
+    "check": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "test:browser": "tsx --test tests/editor.browser.mjs",
+    "build:latest": "node --use-env-proxy --use-system-ca scripts/bundle-editor.mjs --latest && plug-compile drawio.plug.yaml"
+  },
+  "devDependencies": {
+    "@silverbulletmd/silverbullet": "3.0.0",
+    "@types/node": "^24.0.0",
+    "playwright-core": "^1.56.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3"
+  }
+}

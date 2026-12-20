@@ -1,25 +1,15 @@
 ---
-name: Library/LogeshG5/silverbullet-drawio
+name: Library/Vlom4sTer/silverbullet-drawio
 tags: meta/library
 files:
-- drawio.plug.js
+  - drawio.plug.js
 ---
-# SilverBullet plug for drawio diagrams
+# draw.io for SilverBullet 3
 
-This plug adds [draw.io](https://www.drawio.com/) support to Silverbullet.
+Type `/drawio` on a Markdown page to create a diagram widget, or open a `.drawio` file from **Navigate: Tree** to edit it full screen. Select another diagram in the tree to switch files.
 
-### Create New Diagram
+Use **Draw.io: Create SVG/PNG diagram** to create an image attachment. **Draw.io: Edit diagram** edits diagrams linked from the current page, including SVG and PNG images with embedded draw.io data.
 
-Run `Draw.io Create diagram` command and type in the name of the diagram (or) type `/drawio` in the editor.
+To review an older version, open the `.drawio` file and run **Revision: Diagram History**. Choose a revision to preview it read-only. **Close** returns to your live diagram. This requires access to SilverBullet revisions for the space.
 
-Draw.io code block will be added to the editor & the widget will open.
-
-You can use `Navigate: Anything Picker` to open the file in full screen. 
-
-### Edit Existing Diagram
-
-Attach your diagrams to the page `![FlowChart](FlowChart.drawio.png)`.
-
-Run `Draw.io Edit diagram`.
-
-If multiple diagrams are present in a page, you will be prompted to choose one.
+The bundled editor works without a CDN. Remove any `drawio.editorUrl` override to use it, and embed images directly in diagrams.

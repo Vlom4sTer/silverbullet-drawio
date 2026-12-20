@@ -1,34 +1,43 @@
 name: drawio
-version: 0.1
+version: "3.0.0"
 assets:
-  - "assets/**/*.*"
-imports:
-  - https://get.silverbullet.md/global.plug.json
-requiredPermissions:
-  - fetch
+  - "assets/*"
 functions:
   editdrawio:
     path: ./drawio.ts:editDrawioDiagram
     command:
       name: "Draw.io: Edit diagram"
-      requireMode: r
+      requireEditor: page
 
   drawioEditor:
     path: ./drawio.ts:openDrawioEditor
     editor: ["drawio"]
 
+  diagramHistory:
+    path: ./history.ts:diagramHistory
+    command:
+      name: "Revision: Diagram History"
+      requireEditor: drawioEditor
+      menu:
+        location: history
+        group: 1_revisions
+        order: 1
+        label: Diagram History
+
   createDiagramAsWidget:
     path: ./drawio.ts:createDiagramAsWidget
     command:
       name: "Draw.io: Create diagram"
-      requireMode: r
-  
+      requireEditor: page
+      requireMode: rw
+
   createDiagramAsAttachment:
     path: ./drawio.ts:createDiagramAsAttachment
     command:
       name: "Draw.io: Create SVG/PNG diagram"
-      requireMode: r
-  
+      requireEditor: page
+      requireMode: rw
+
   showWidget:
     path: ./drawio.ts:showWidget
     codeWidget: drawio
