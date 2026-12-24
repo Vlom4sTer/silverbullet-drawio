@@ -1,4 +1,4 @@
-draw.io 33.0.8 — https://github.com/jgraph/drawio/tree/v33.0.8
+draw.io 33.0.9 — https://github.com/jgraph/drawio/tree/v33.0.9
 Copyright JGraph Holdings Ltd and draw.io AG.
 Bundled with a custom offline bootstrap, local images, and SilverBullet keyboard shortcuts.
 
